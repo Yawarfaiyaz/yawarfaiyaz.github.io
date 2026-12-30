@@ -1,0 +1,23 @@
+{
+  "plugins": {
+    "swarm": {
+      "enabled": true
+    }
+  },
+  "sidecars": {
+    "swarm/swarm_board": {
+      "projectId": "e7165d2d-9499-46e0-acf4-137cb528326e",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
+    }
+  },
+  "userSettings": {
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_AUTO",
+    "enableTerminalSandbox": true,
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
+    "permissionGrantsV2Migrated": true,
+    "permissionPreset": "AGENT_PERMISSION_PRESET_AUTO",
+    "remoteControlHostname": "laptop-l7dpfhjb-bright-star",
+    "sandboxEnabledAtV2Migration": false
+  }
+}

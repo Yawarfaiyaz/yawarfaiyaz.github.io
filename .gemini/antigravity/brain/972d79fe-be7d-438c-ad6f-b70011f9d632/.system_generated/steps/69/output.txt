@@ -1,0 +1,33 @@
+Created At: 2026-11-28T09:58:02+05:30
+Completed At: 2026-11-28T09:58:10+05:30
+Command exited with code 0.
+
+Command output:
+
+mockmate\node_modules\@met4citizen\talkinghead\README.md:206:    url: './avatars/avaturn.glb',
+mockmate\node_modules\@met4citizen\talkinghead\README.md:213:      // Adjust Avaturn head angle and eye lids
+mockmate\node_modules\@met4citizen\talkinghead\README.md:229:`url` |URL of the GLB file. **MANDATORY** | 
+`"./avatars/brunette.glb"`
+mockmate\node_modules\@met4citizen\talkinghead\README.md:372:- Example avatar "brunette.glb" was created at [Ready 
+Player Me](https://readyplayer.me/). The avatar is free to all developers for non-commercial use under the [CC BY-NC 
+4.0 DEED](https://creativecommons.org/licenses/by-nc/4.0/).
+mockmate\node_modules\@met4citizen\talkinghead\README.md:373:- Example avatar "mpfb.glb" was created using 
+[Blender](https://www.blender.org/) and [MPFB](https://static.makehumancommunity.org/mpfb.html) Blender extension. The 
+avatar is licensed under [CC0](https://creativecommons.org/public-domain/cc0/).
+mockmate\node_modules\@met4citizen\talkinghead\README.md:374:- Example avatar "avatar.glb" was created at 
+[Avaturn](https://avaturn.me) for non-commercial use.
+mockmate\node_modules\@met4citizen\talkinghead\README.md:375:- Example avatar "avatarsdk.glb" was created at 
+[AvatarSDK](https://avatarsdk.com) for non-commercial use.
+mockmate\node_modules\@met4citizen\talkinghead\README.md:376:- Example avatar "vroid.glb" was created using [VRoid 
+Studio](https://vroid.com/en/studio) for non-commercial use.
+mockmate\node_modules\@met4citizen\talkinghead\README.md:463:Use `./avatars/brunette.glb` (A-pose) or 
+`./avatars/brunette-t.glb` (T-pose)
+mockmate\node_modules\@met4citizen\talkinghead\README.md:510:<img src="images/avaturn.jpg" width="200"/> |
+[Avaturn](https://avaturn.me) is a web-based avatar creator focused on generating realistic 3D avatars from photos. It 
+is free for non-commercial use. For commercial use, you must notify the company, and some additional terms apply. 
+Avaturn Type-2 (T2) avatars are fully TalkingHead-compatible. For a small shoulder/neck bone adjustment, see the 
+[example config](https://github.com/met4citizen/TalkingHead/blob/main/siteconfig.js).
+mockmate\node_modules\@met4citizen\talkinghead\README.md:531:gltf-transform optimize avatar.glb avatar-compressed.glb \
+mockmate\node_modules\@met4citizen\talkinghead\README.md:763:    url: './avatars/custom.glb',
+
+

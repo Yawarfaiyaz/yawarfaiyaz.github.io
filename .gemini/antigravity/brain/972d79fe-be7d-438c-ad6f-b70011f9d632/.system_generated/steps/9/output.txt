@@ -1,0 +1,27 @@
+Created At: 2026-11-28T09:55:34+05:30
+Completed At: 2026-11-28T09:55:41+05:30
+Command exited with code 0.
+
+Command output:
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\proxy.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\globals.css
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\layout.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\page.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\auth\actions.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\auth\callback\route.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\auth\confirm\route.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\auth\signout\route.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\dashboard\page.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\login\page.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\signup\page.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\components\auth-form.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\components\logo.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\components\site-footer.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\components\site-header.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\config\site.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\lib\env.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\lib\supabase\client.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\lib\supabase\proxy.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\lib\supabase\server.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\types\database.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\supabase\migrations\0001_init.sql

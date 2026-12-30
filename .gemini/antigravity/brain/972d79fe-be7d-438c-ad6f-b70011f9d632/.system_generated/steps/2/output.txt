@@ -1,0 +1,36 @@
+Command exited with code 0.
+
+Command output:
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\auth\callback\route.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\auth\confirm\route.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\auth\signout\route.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\auth\actions.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\dashboard\page.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\login\page.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\signup\page.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\globals.css
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\layout.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\app\page.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\components\auth-form.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\components\logo.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\components\site-footer.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\components\site-header.tsx
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\config\site.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\lib\supabase\client.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\lib\supabase\proxy.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\lib\supabase\server.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\lib\env.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\types\database.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\src\proxy.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\supabase\migrations\0001_init.sql
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\.env.example
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\.env.local
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\.gitignore
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\eslint.config.mjs
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\next-env.d.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\next.config.ts
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\package-lock.json
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\package.json
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\postcss.config.mjs
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\README.md
+C:\Users\yawar\Downloads\mockmate-phase1\mockmate\tsconfig.json

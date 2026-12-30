@@ -1,0 +1,16 @@
+Created At: 2026-11-28T10:05:18+05:30
+Completed At: 2026-11-28T10:05:26+05:30
+Command exited with code 1.
+
+Command output:
+At line:1 char:294
++ ... \Downloads\mockmate-phase1\mockmate; npm.cmd run typecheck && npm.cmd ...
++                                                                ~~
+The token '&&' is not a valid statement separator in this version.
+At line:1 char:314
++ ... phase1\mockmate; npm.cmd run typecheck && npm.cmd run lint && npm.cmd ...
++                                                                ~~
+The token '&&' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 

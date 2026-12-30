@@ -1,0 +1,16 @@
+{
+  "id":  "8f02fca6-5fe1-41eb-a151-2c4e993d456a",
+  "name":  "mockmate-phase1",
+  "projectResources":  {
+    "resources":  [
+      {
+        "folderUri":  "file:///c%3A/Users/yawar/Downloads/mockmate-phase1"
+      }
+    ]
+  },
+  "permissionGrants":  {
+    "v2Migrated":  true
+  },
+  "settings":  {},
+  "isWorkspaceOnly":  false
+}

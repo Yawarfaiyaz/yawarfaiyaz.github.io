@@ -1,0 +1,30 @@
+Created At: 2026-11-28T09:55:50+05:30
+Completed At: 2026-11-28T09:55:57+05:30
+Command exited with code 0.
+
+Command output:
+
+
+    Directory: C:\Users\yawar\Downloads\mockmate-phase1\mockmate
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        27-11-2026     12:39                .next                                                                
+d-----        27-11-2026     12:00                node_modules                                                         
+d-----        27-11-2026     11:30                public                                                               
+d-----        27-11-2026     11:51                src                                                                  
+d-----        27-11-2026     11:51                supabase                                                             
+-a----        27-11-2026     11:51           2102 .env.example                                                         
+-a----        27-11-2026     12:38           2108 .env.local                                                           
+-a----        27-11-2026     11:51            104 .gitignore                                                           
+-a----        27-11-2026     11:51            265 eslint.config.mjs                                                    
+-a----        27-11-2026     12:39            303 next-env.d.ts                                                        
+-a----        27-11-2026     11:51            672 next.config.ts                                                       
+-a----        27-11-2026     12:00         260032 package-lock.json                                                    
+-a----        27-11-2026     11:51           1056 package.json                                                         
+-a----        27-11-2026     11:51             87 postcss.config.mjs                                                   
+-a----        27-11-2026     11:51           7081 README.md                                                            
+-a----        27-11-2026     11:51            703 tsconfig.json                                                        
+
+

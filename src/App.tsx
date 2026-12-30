@@ -6,7 +6,7 @@ import { ToastProvider } from './context/ToastContext';
 import { UiProvider } from './context/UiContext';
 import Preloader from './components/Preloader';
 import Cursor from './components/Cursor';
-import MovieBackground from './components/MovieBackground';
+import DrapeBackground from '@/components/kokonutui/drape-background';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -43,7 +43,9 @@ function Site() {
   return (
     <>
       <div className="grain" aria-hidden="true" />
-      <MovieBackground />
+     <div className="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
+  <DrapeBackground />
+</div>
       <Cursor />
       {!ready && <Preloader onDone={handleReady} />}
       <Nav />

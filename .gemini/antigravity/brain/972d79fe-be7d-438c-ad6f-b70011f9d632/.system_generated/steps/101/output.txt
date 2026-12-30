@@ -1,0 +1,20 @@
+Created At: 2026-11-28T10:00:55+05:30
+Completed At: 2026-11-28T10:00:56+05:30
+Task: 972d79fe-be7d-438c-ad6f-b70011f9d632/task-99
+Status: RUNNING
+Log: file:///C:/Users/yawar/.gemini/antigravity/brain/972d79fe-be7d-438c-ad6f-b70011f9d632/.system_generated/tasks/task-99.log
+Log output:
+
+> mockmate@0.1.0 typecheck
+> tsc --noEmit
+
+src/app/api/profile/route.ts(36,13): error TS2345: Argument of type 'Record<string, unknown>' is not assignable to parameter of type 'RejectExcessProperties<Partial<{ id: string; full_name?: string | null | undefined; avatar_url?: string | null | undefined; native_language?: string | null | undefined; english_level?: EnglishLevel | null | undefined; ... 5 more ...; updated_at?: string | undefined; }>, Record<...>>'.
+  Type 'Record<string, unknown>' is not assignable to type '{ [x: string]: never; }'.
+    'string' index signatures are incompatible.
+      Type 'unknown' is not assignable to type 'never'.
+
+> mockmate@0.1.0 lint
+> eslint .
+
+
+Last progress: 3s ago

@@ -1,0 +1,11 @@
+Command exited with code 0.
+
+Command output:
+
+> mockmate@0.1.0 typecheck
+> tsc --noEmit
+
+
+> mockmate@0.1.0 lint
+> eslint .
+

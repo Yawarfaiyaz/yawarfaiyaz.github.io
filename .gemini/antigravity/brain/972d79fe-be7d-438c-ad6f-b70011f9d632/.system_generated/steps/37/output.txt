@@ -1,0 +1,32 @@
+Created At: 2026-11-28T09:56:19+05:30
+Completed At: 2026-11-28T09:56:46+05:30
+Command exited with code 0.
+
+Command output:
+
+
+    Directory: C:\Users\yawar\Downloads\mockmate-phase1\mockmate\node_modules\@met4citizen\talkinghead
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        27-11-2026     11:59                modules                                                              
+d-----        27-11-2026     11:58                node_modules                                                         
+-a----        27-11-2026     11:59           1075 LICENSE                                                              
+-a----        27-11-2026     11:59           1109 package.json                                                         
+-a----        27-11-2026     11:59          69657 README.md                                                            
+
+
+    Directory: C:\Users\yawar\Downloads\mockmate-phase1\mockmate\node_modules\@google\genai
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        27-11-2026     11:59                dist                                                                 
+d-----        27-11-2026     11:59                node                                                                 
+d-----        27-11-2026     11:59                web                                                                  
+-a----        27-11-2026     11:59          11358 LICENSE                                                              
+-a----        27-11-2026     11:59           6576 package.json                                                         
+-a----        27-11-2026     11:59          23217 README.md                                                            
+
+

@@ -1,0 +1,24 @@
+Created At: 2026-11-28T09:57:20+05:30
+Completed At: 2026-11-28T09:57:25+05:30
+Command exited with code 0.
+
+Command output:
+
+
+    Directory: C:\Users\yawar\Downloads\mockmate-phase1\mockmate\node_modules\@met4citizen\talkinghead\modules
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        27-11-2026     11:59          33959 dynamicbones.mjs                                                     
+-a----        27-11-2026     11:59          12136 lipsync-de.mjs                                                       
+-a----        27-11-2026     11:59          18070 lipsync-en.mjs                                                       
+-a----        27-11-2026     11:59           4433 lipsync-fi.mjs                                                       
+-a----        27-11-2026     11:59          15282 lipsync-fr.mjs                                                       
+-a----        27-11-2026     11:59           5535 lipsync-lt.mjs                                                       
+-a----        27-11-2026     11:59          10505 lipsync-pt_br.mjs                                                    
+-a----        27-11-2026     11:59           8345 playback-worklet.js                                                  
+-a----        27-11-2026     11:59           9646 retargeter.mjs                                                       
+-a----        27-11-2026     11:59         219509 talkinghead.mjs                                                      
+
+

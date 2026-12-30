@@ -1,0 +1,20 @@
+Created At: 2026-11-28T09:57:44+05:30
+Completed At: 2026-11-28T09:57:53+05:30
+Command exited with code 0.
+
+Command output:
+
+mockmate\node_modules\@google\genai\dist\genai.d.ts:6728:    responseJsonSchema?: unknown;
+mockmate\node_modules\@google\genai\dist\genai.d.ts:7282:    responseMimeType?: string;
+mockmate\node_modules\@google\genai\dist\genai.d.ts:7293:    responseSchema?: SchemaUnion;
+mockmate\node_modules\@google\genai\dist\genai.d.ts:7309:    responseJsonSchema?: unknown;
+mockmate\node_modules\@google\genai\dist\genai.d.ts:7842:    responseJsonSchema?: unknown;
+mockmate\node_modules\@google\genai\dist\genai.d.ts:7867:    responseMimeType?: string;
+mockmate\node_modules\@google\genai\dist\genai.d.ts:7871:    responseSchema?: Schema;
+mockmate\node_modules\@google\genai\dist\genai.d.ts:13730:     * Previously we made 
+GenerateContentConfig.responseSchema field to accept
+mockmate\node_modules\@google\genai\dist\genai.d.ts:13733:     * JSON schema from the responseSchema field to the 
+responseJsonSchema field.
+mockmate\node_modules\@google\genai\dist\genai.d.ts:13735:    private maybeMoveToResponseJsonSchema;
+
+

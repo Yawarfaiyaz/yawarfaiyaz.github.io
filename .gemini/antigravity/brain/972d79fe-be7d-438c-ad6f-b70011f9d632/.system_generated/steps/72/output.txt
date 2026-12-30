@@ -1,0 +1,85 @@
+Created At: 2026-11-28T09:58:49+05:30
+Completed At: 2026-11-28T09:58:55+05:30
+The search for "met4citizen TalkingHead examples minimal.html avatars brunette.glb" returned the following summary:
+In the **`met4citizen/TalkingHead`** repository on GitHub, the `examples/minimal.html` file serves as a straightforward starter template for rendering a 3D avatar with real-time lip-sync[1][2]. It typically loads a sample model like `brunette.glb` (a full-body 3D avatar)[1][3] and hooks it up to text-to-speech (TTS) services[4][5].
+
+A minimal implementation pattern mirroring `minimal.html` looks like this:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TalkingHead Minimal Example</title>
+  <style>
+    body { width: 100vw; height: 100vh; margin: 0; overflow: hidden; background: #222; }
+    #avatar { width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+
+  <div id="avatar"></div>
+
+  <!-- Import TalkingHead using modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+        "talkinghead": "../modules/talkinghead.mjs"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import { TalkingHead } from 'talkinghead';
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const node = document.getElementById('avatar');
+      
+      // Initialize the TalkingHead instance
+      const head = new TalkingHead(node, {
+        cameraView: 'upper',
+        // Add your Google TTS API key or proxy settings if testing cloud TTS
+        ttsEndpoint: 'https://texttospeech.googleapis.com/v1/text:synthesize?key=YOUR_API_KEY' 
+      });
+
+      try {
+        // Load the sample brunette avatar 
+        await head.showAvatar({
+          url: '../avatars/brunette.glb',
+          body: 'F',
+          avatarMood: 'neutral',
+          ttsLang: 'en-GB',
+          ttsVoice: 'en-GB-Standard-A',
+          lipsyncLang: 'en'
+        });
+        console.log("Avatar loaded successfully");
+
+        // Make the avatar speak sample text
+        await head.speakText("Hello! This is a minimal example of a 3D talking head using real-time lip-sync.");
+
+      } catch (error) {
+        console.error("Error loading avatar or speaking:", error);
+      }
+    });
+  </script>
+
+</body>
+</html>
+```
+
+### Key Highlights of `minimal.html`:
+* **Avatar Source (`url`)**: It points to local assets like `'../avatars/brunette.glb'` (or other compatible GLB/VRM formats with Mixamo rigs and ARKit/Oculus viseme blend shapes)[1][3][4]. 
+* **Dependencies**: It maps dependency paths via import maps (utilizing `three.js` and the core `talkinghead.mjs` module)[1][6].
+* **TTS & Lip-sync**: Integrates speech parameters (`ttsLang`, `ttsVoice`, `lipsyncLang`) to coordinate audio generation with mouth visemes natively in the browser[1][4].
+
+Sources:
+[1] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoaZkIsi5osklfvIO_AUBtvJf9MRC-9LEj1se5vuRsRgG5uA9rnqT5JPzT_lGvUAuQJapgs6aqQJZW8_yWFvfI456hN_288ULZ5sPIlfd0yP8rvM_ub6p60YYuo_rV2dcHPduGi-mzCSyf1MPfFR7CIeY0ILZapY3hGZxJMuA65w==)
+[2] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7SDXjiVNNgCg44tiwyHT-zVYD4GAiX-YeNX5nkkN4fKNAOcmtoBPSgvWmxGksYJC3owkLln7mm-BbdcHe1Qr2PHHxJwF38i2abBwK9w3AJiyWPg1obdj6S0wwhksJfw4=)
+[3] [talking-avatar.dev](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAx4NjUJD456hUK5v55WX7bx6VouyGwF43RgnVcYK-VOPy_DABFpMvg7dgS8eOv08oEXLs38FbefN8fgZI2fDLQPfuE75F4BxjkhwedbvigterZsplFG9B4itoGJF3ndIWUbtU)
+[4] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHk551JlGt_97n5Hmy4fXGizNz-QeZO8wM-OTE5yEgqdupKTc_w7pGhnpzAuoVUYybUd93m0XHWYU3jWNVgx4ZslJKW-Wk7q3BIltbfz9QgZIRyf3REYHNmawhusTYyIiREqMRrL6WNvVQmQfZ-3LW7jKcJ)
+[5] [context7.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHOTKRfhDwQzr-7GiqqKvf16N30w64UdtOJ5xwtOswu2glOsSHIXKUTJO5s3MH1H61To81JI_wS89Ci_xClrFO8GjIuorEk45o9MBULx3GYGg6wj05bvDPd11mNlypuR-sJh2KFL5DeFBUCJMPiM7oQzvKvBg==)
+[6] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVBHXPUMkspu-btUD26Dy-8_mctJr1yvZPvicfk52osr9fKk9yUnodPRp9_0waH40an0BlOyEn90EgpZ2H7Tj2jSuVieWjkOVviSSpvsVLo_0BuBAJnCsND5FkasQTn3Y=)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

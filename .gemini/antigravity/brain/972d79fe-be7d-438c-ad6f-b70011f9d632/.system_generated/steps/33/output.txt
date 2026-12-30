@@ -1,0 +1,19 @@
+Created At: 2026-11-28T09:56:01+05:30
+Completed At: 2026-11-28T09:56:16+05:30
+Command exited with code 1.
+
+Command output:
+npm : File C:\Program Files\nodejs\npm.ps1 cannot be loaded because running scripts is disabled on this system. For 
+more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:272
++ ... cation c:\Users\yawar\Downloads\mockmate-phase1\mockmate; npm run typ ...
++                                                               ~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+npm : File C:\Program Files\nodejs\npm.ps1 cannot be loaded because running scripts is disabled on this system. For 
+more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:291
++ ... ar\Downloads\mockmate-phase1\mockmate; npm run typecheck; npm run lin ...
++                                                               ~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess

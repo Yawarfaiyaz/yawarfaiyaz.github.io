@@ -1,0 +1,16 @@
+Created At: 2026-11-28T10:03:51+05:30
+Completed At: 2026-11-28T10:03:59+05:30
+The search for ""met4citizen/TalkingHead" "avatars/" siteconfig.js OR avatars/brunette.glb" returned the following summary:
+This looks like a query for components of the **[met4citizen/TalkingHead](https://github.com/met4citizen/TalkingHead)** repository on GitHub[1]. 
+
+* **`avatars/`** and **`brunette.glb`** refer to the default 3D full-body character models (GLB format, featuring ARKit and Oculus viseme blend shapes with a Mixamo-compatible rig) used to test and demonstrate real-time lip-sync and expressions in the browser[1][2].
+* **`siteconfig.js`** is referenced in the project structure for handling site-level configurations, asset paths, and translations when deploying or extending the application template[3]. 
+
+If you are looking for specific code implementation details, setup instructions, or configuration properties from this repository, please let me know how I can help!
+
+Sources:
+[1] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPdDh_cd8hemiVVxTyxW03U1NiYKYmFHhZDMqaHKRtYhKjXVUZqnsW4h_eroOzFPGClO1Uc50elsM9ByKsOPgOASe7Dz30mY38RKSRaCGECEllt8hQP0efYzP9rv3WzZk=)
+[2] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPdDh_cd8hemiVVxTyxW03U1NiYKYmFHhZDMqaHKRtYhKjXVUZqnsW4h_eroOzFPGClO1Uc50elsM9ByKsOPgOASe7Dz30mY38RKSRaCGECEllt8hQP0efYzP9rv3WzZk=)
+[3] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2qCRPA2a3hoq6l_p1NwCY5ByOUGnfjfRWhanLtXpJlO788S5thg_EhbtLwccPF0EBDjkl5NSzZGdxKY-jgk5SbdzEECvRLr1ydx-5yKIj0ufRs4oYGp8F7LwobgxCBQ==)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

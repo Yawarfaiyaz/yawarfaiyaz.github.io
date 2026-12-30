@@ -1,0 +1,26 @@
+Created At: 2026-11-28T09:57:31+05:30
+Completed At: 2026-11-28T09:57:40+05:30
+Command exited with code 0.
+
+Command output:
+
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:66:  * @property {boolean} [avatarMute] If 
+true, muted.
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:174:      avatarMute: false,
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:2577:        this.speakText(j);
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:2843:  lipsyncWordsToVisemes(word,lang) {
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:2845:    return o.wordsToVisemes(word);
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:2856:  speakText(s, opt = null, onsubtitles = 
+null, excludes = null ) {
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:2925:          const val = 
+this.lipsyncWordsToVisemes(textWord, lipsyncLang);
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:2954:          if ( ttsSentence.length && 
+!opt.avatarMute ) {
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:3106:  speakAudio(r, opt = null, onsubtitles = 
+null ) {
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:3135:            const val = 
+this.lipsyncWordsToVisemes(wrd, lipsyncLang);
+mockmate\node_modules\@met4citizen\talkinghead\modules\talkinghead.mjs:3788:            const val = 
+this.lipsyncWordsToVisemes(wrd, lipsyncLang);
+
+

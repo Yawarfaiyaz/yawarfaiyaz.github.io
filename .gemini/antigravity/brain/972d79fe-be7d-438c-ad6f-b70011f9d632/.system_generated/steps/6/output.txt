@@ -1,0 +1,15 @@
+Created At: 2026-11-28T09:55:25+05:30
+Completed At: 2026-11-28T09:55:30+05:30
+Command exited with code 0.
+
+Command output:
+
+
+    Directory: C:\Users\yawar\Downloads\mockmate-phase1
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        27-11-2026     12:39                mockmate                                                             
+
+
