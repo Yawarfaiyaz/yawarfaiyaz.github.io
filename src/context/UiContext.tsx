@@ -13,7 +13,17 @@ const UiContext = createContext<UiContextValue | null>(null);
 
 function readInitial(): { theme: Theme; fx: boolean } {
   const root = document.documentElement;
-  return { theme: root.dataset.theme === 'day' ? 'day' : 'dark', fx: root.dataset.fx !== 'off' };
+  let storedTheme: string | null = null;
+  let storedFx: string | null = null;
+  try {
+    storedTheme = localStorage.getItem('yf-theme');
+    storedFx = localStorage.getItem('yf-fx');
+  } catch {
+    /* storage unavailable */
+  }
+  const theme: Theme = storedTheme === 'day' || root.dataset.theme === 'day' ? 'day' : 'dark';
+  const fx = storedFx === 'off' || root.dataset.fx === 'off' ? false : true;
+  return { theme, fx };
 }
 
 export function UiProvider({ children }: { children: ReactNode }) {

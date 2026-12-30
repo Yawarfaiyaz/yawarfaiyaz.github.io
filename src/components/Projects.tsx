@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useConfig } from '../context/ConfigContext';
 import type { CaseStudy } from '../data/portfolio.config';
+import V0Button from '@/components/kokonutui/v0-button';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
@@ -52,7 +53,7 @@ function CaseStudyModal({ project, onClose }: { project: CaseStudy; onClose: () 
           {project.metrics && (
             <dl className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
               {project.metrics.map((m) => (
-                <div key={m.label} className="rounded-2xl border border-white/10 p-4">
+                <div key={m.label} className="rounded-2xl border border-line p-4">
                   <dt className="font-mono text-[10px] uppercase tracking-widest text-ash">{m.label}</dt>
                   <dd className="mt-2 font-display text-2xl text-gold">{m.value}</dd>
                 </div>
@@ -72,16 +73,21 @@ function CaseStudyModal({ project, onClose }: { project: CaseStudy; onClose: () 
 
           <div className="mt-10 flex flex-wrap gap-2">
             {project.tags.map((t) => (
-              <span key={t} className="rounded-full border border-white/10 px-3 py-1 font-mono text-[11px] text-champagne/70">
+              <span key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-champagne/80">
                 {t}
               </span>
             ))}
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-4">
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-gold" data-cursor="EXPLORE">
+                Live Demo ↗
+              </a>
+            )}
             {project.repoUrl && (
-              <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn-gold" data-cursor="EXPLORE">
-                View source ↗
+              <a href={project.repoUrl} target="_blank" rel="noreferrer" className={project.liveUrl ? 'btn-ghost' : 'btn-gold'} data-cursor="EXPLORE">
+                GitHub ↗
               </a>
             )}
             <button type="button" onClick={onClose} className="btn-ghost" data-cursor="EXPLORE">
@@ -97,40 +103,78 @@ function CaseStudyModal({ project, onClose }: { project: CaseStudy; onClose: () 
 export default function Projects() {
   const { config } = useConfig();
   const [activeId, setActiveId] = useState<string | null>(null);
-  const active = config.projects.find((p) => p.id === activeId) ?? null;
+  const visibleProjects = config.projects.filter((p) => Boolean(p.liveUrl || p.repoUrl));
+  const active = visibleProjects.find((p) => p.id === activeId) ?? null;
 
   return (
     <section id="projects" className="section">
       <SectionHeading eyebrow="Projects & case studies" title="Selected work" />
 
       <div className="grid gap-6 md:grid-cols-2">
-        {config.projects.map((project, i) => (
+        {visibleProjects.map((project, i) => (
           <Reveal key={project.id} delay={i * 0.08} className={i === 0 ? 'md:col-span-2' : ''}>
-            <motion.button
-              type="button"
+            <motion.article
               layoutId={`project-${project.id}`}
               onClick={() => setActiveId(project.id)}
-              data-cursor="VIEW"
-              className="glass group relative block w-full overflow-hidden rounded-[2rem] text-left"
+              data-cursor="CARD"
+              className="glass group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[2rem] text-left transition duration-300 hover:border-gold/50"
             >
-              <div className={`relative overflow-hidden ${i === 0 ? 'h-72 md:h-96' : 'h-56'}`}>
+              <div className={`relative overflow-hidden ${i === 0 ? 'h-64 md:h-80' : 'h-56'}`}>
                 <div className="h-full w-full transition duration-700 group-hover:scale-105">
                   <Cover project={project} />
                 </div>
               </div>
-              <div className="p-8">
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
                 <p className="eyebrow mb-3">{project.subtitle}</p>
-                <h3 className="font-display text-3xl leading-tight text-champagne">{project.title}</h3>
-                <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ash">{project.summary}</p>
+                <h3 className="font-display text-2xl leading-tight text-champagne sm:text-3xl">{project.title}</h3>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-champagne/85">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-gold">Architecture / Outcome: </span>
+                  {project.summary}
+                </p>
+
+                {project.metrics && project.metrics.length > 0 && (
+                  <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {project.metrics.map((m) => (
+                      <div key={m.label} className="rounded-xl border border-line px-3.5 py-2.5">
+                        <dt className="font-mono text-[10px] uppercase tracking-wider text-ash">{m.label}</dt>
+                        <dd className="mt-1 font-display text-xl text-gold">{m.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tags.slice(0, 5).map((t) => (
-                    <span key={t} className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] text-champagne/70">
+                  {project.tags.map((t) => (
+                    <span key={t} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] text-champagne/85">
                       {t}
                     </span>
                   ))}
                 </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3 pt-2" onClick={(e) => e.stopPropagation()}>
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-gold !px-4 !py-2 text-xs" data-cursor="EXPLORE">
+                      Live Demo ↗
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <V0Button
+                      href={project.repoUrl}
+                      label="GitHub"
+                      className={project.liveUrl ? 'h-9 px-4 text-xs' : 'h-9 border-gold/50 bg-gold text-xs text-on-gold hover:bg-gold-soft hover:text-on-gold'}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActiveId(project.id)}
+                    className="btn-ghost !px-4 !py-2 text-xs"
+                    data-cursor="EXPLORE"
+                  >
+                    Case study →
+                  </button>
+                </div>
               </div>
-            </motion.button>
+            </motion.article>
           </Reveal>
         ))}
       </div>

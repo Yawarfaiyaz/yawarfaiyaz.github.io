@@ -1,77 +1,121 @@
 import { useEffect, useRef, useState } from 'react';
 
+const INTERACTIVE_SELECTOR = 'a, button, [role="button"], [data-cursor="EXPLORE"], [data-cursor="CARD"]';
+
 /**
- * Magnetic cursor. Elements with data-cursor="VIEW | DRAG | EXPLORE" morph the ring
- * and pull it toward their centre. Disabled on touch / coarse pointers.
+ * Sleek custom cursor: crisp center dot + smoothly lagging outer ring with
+ * subtle accent glow on interactive hover. Automatically disabled on touch devices
+ * and free of mix-blend-mode distortion over images.
  */
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
-  const [label, setLabel] = useState<string | null>(null);
+  const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [pressed, setPressed] = useState(false);
 
   useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return;
+    const finePointer = window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(hover: none)').matches;
+    if (!finePointer) return;
+
     document.documentElement.classList.add('has-cursor');
 
-    let x = 0, y = 0;          // real pointer
-    let tx = 0, ty = 0;        // ring target (pointer, or magnetic element centre)
-    let rx = 0, ry = 0;        // ring current position
+    let x = -100;
+    let y = -100;
+    let rx = -100;
+    let ry = -100;
     let raf = 0;
+    let initialized = false;
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       x = e.clientX;
       y = e.clientY;
-      if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      if (!activeEl) { tx = x; ty = y; }
+      if (!initialized) {
+        rx = x;
+        ry = y;
+        initialized = true;
+      }
+      if (dot.current) {
+        dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      }
+      setVisible(true);
     };
 
-    let activeEl: HTMLElement | null = null;
     const onOver = (e: PointerEvent) => {
-      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor]');
-      activeEl = el;
-      if (el) {
-        const r = el.getBoundingClientRect();
-        tx = r.left + r.width / 2;
-        ty = r.top + r.height / 2;
-        setLabel(el.dataset.cursor ?? null);
-      } else {
-        tx = x;
-        ty = y;
-        setLabel(null);
-      }
+      const target = e.target as HTMLElement | null;
+      setHovered(Boolean(target?.closest(INTERACTIVE_SELECTOR)));
+    };
+
+    const onDown = () => setPressed(true);
+    const onUp = () => setPressed(false);
+    const onLeave = () => {
+      setVisible(false);
+      setHovered(false);
+      setPressed(false);
     };
 
     const loop = () => {
-      rx += (tx - rx) * 0.18;
-      ry += (ty - ry) * 0.18;
-      if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      rx += (x - rx) * 0.16;
+      ry += (y - ry) * 0.16;
+      if (ring.current) {
+        ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      }
       raf = requestAnimationFrame(loop);
     };
 
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerover', onOver);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerover', onOver, { passive: true });
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
     raf = requestAnimationFrame(loop);
+
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerover', onOver);
+      window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
       document.documentElement.classList.remove('has-cursor');
     };
   }, []);
 
+  const ringSize = pressed ? 'h-7 w-7' : hovered ? 'h-12 w-12' : 'h-8 w-8';
+
   return (
     <>
-      <div ref={ring} className="pointer-events-none fixed left-0 top-0 z-[90] mix-blend-difference" aria-hidden="true">
+      <div
+        ref={ring}
+        aria-hidden="true"
+        className={`pointer-events-none fixed left-0 top-0 z-[90] hidden [@media(pointer:fine)]:block transition-opacity duration-200 ${visible ? 'opacity-100' : 'opacity-0'}`}
+      >
         <div
-          className={`-translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border border-gold transition-[width,height,background-color] duration-300 ${
-            label ? 'h-24 w-24 bg-gold' : 'h-10 w-10'
-          }`}
-        >
-          {label && <span className="font-mono text-[10px] tracking-[0.2em] text-obsidian">{label}</span>}
-        </div>
+          className={`-translate-x-1/2 -translate-y-1/2 rounded-full border transition-[width,height,background-color,border-color,box-shadow] duration-200 ease-out ${ringSize}`}
+          style={{
+            borderColor: hovered
+              ? 'var(--color-gold)'
+              : 'color-mix(in srgb, var(--color-gold) 65%, transparent)',
+            backgroundColor: hovered
+              ? 'color-mix(in srgb, var(--color-gold) 14%, transparent)'
+              : 'transparent',
+            boxShadow: hovered
+              ? '0 0 20px color-mix(in srgb, var(--color-gold) 28%, transparent)'
+              : 'none',
+          }}
+        />
       </div>
-      <div ref={dot} className="pointer-events-none fixed left-0 top-0 z-[90]" aria-hidden="true">
-        <div className="-translate-x-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-gold" />
+      <div
+        ref={dot}
+        aria-hidden="true"
+        className={`pointer-events-none fixed left-0 top-0 z-[90] hidden [@media(pointer:fine)]:block transition-opacity duration-150 ${visible ? 'opacity-100' : 'opacity-0'}`}
+      >
+        <div
+          className={`-translate-x-1/2 -translate-y-1/2 rounded-full bg-gold transition-transform duration-150 ${
+            pressed ? 'h-2 w-2 scale-75' : hovered ? 'h-1.5 w-1.5 scale-75' : 'h-1.5 w-1.5 scale-100'
+          }`}
+        />
       </div>
     </>
   );

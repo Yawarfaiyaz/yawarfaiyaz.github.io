@@ -1,28 +1,10 @@
 import { useConfig } from '../context/ConfigContext';
-import { useToast } from '../context/ToastContext';
+import { printResume } from '../lib/resume';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
 export default function Resume() {
   const { config } = useConfig();
-  const { show } = useToast();
-
-  const downloadPdf = () => {
-    // Print stylesheet (see index.css @media print) renders only the resume block.
-    const previous = document.title;
-    document.title = `${config.name.replace(/\s+/g, '_')}_Resume`;
-    window.print();
-    setTimeout(() => (document.title = previous), 500);
-  };
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(config.email);
-      show('Email copied to clipboard');
-    } catch {
-      show(config.email);
-    }
-  };
 
   return (
     <section id="resume" className="section print-area">
@@ -31,12 +13,12 @@ export default function Resume() {
       </div>
 
       <div className="mb-12 flex flex-wrap gap-4 no-print">
-        <button type="button" onClick={downloadPdf} className="btn-gold" data-cursor="EXPLORE">
+        <button type="button" onClick={() => printResume(config.name)} className="btn-gold" data-cursor="EXPLORE">
           Download PDF Resume
         </button>
-        <button type="button" onClick={copyEmail} className="btn-ghost" data-cursor="EXPLORE">
-          Copy contact email
-        </button>
+        <a href="#contact" className="btn-ghost" data-cursor="EXPLORE">
+          Contact &amp; Links →
+        </a>
       </div>
 
       <Reveal className="mb-16 max-w-3xl">
@@ -44,14 +26,15 @@ export default function Resume() {
         <p className="mt-2 font-mono text-xs uppercase tracking-widest text-gold print:text-black">{config.tagline}</p>
         <p className="mt-6 text-base leading-relaxed text-champagne/85">{config.resumeSummary}</p>
         <p className="mt-4 font-mono text-xs text-ash">
-          {config.email} · <a href={config.links.github}>GitHub</a> · <a href={config.links.linkedin}>LinkedIn</a> ·{' '}
-          <a href={config.links.portfolio}>Portfolio</a>
+          <a href={config.links.github} target="_blank" rel="noreferrer" className="hover:text-gold">GitHub</a> ·{' '}
+          <a href={config.links.portfolio} target="_blank" rel="noreferrer" className="hover:text-gold">Portfolio</a> ·{' '}
+          <a href="#contact" className="no-print hover:text-gold">Direct Contact</a>
         </p>
       </Reveal>
 
       <Reveal className="mb-16">
         <h3 className="eyebrow mb-8">Projects</h3>
-        <ol className="relative space-y-10 border-l border-white/10 pl-8">
+        <ol className="relative space-y-10 border-l border-line pl-8">
           {config.projects.map((p) => (
             <li key={p.id} className="relative">
               <span className="absolute -left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-gold" />
@@ -69,7 +52,7 @@ export default function Resume() {
 
       <Reveal className="mb-16">
         <h3 className="eyebrow mb-8">Education</h3>
-        <ol className="relative space-y-10 border-l border-white/10 pl-8">
+        <ol className="relative space-y-10 border-l border-line pl-8">
           {config.education.map((e) => (
             <li key={e.title} className="relative">
               <span className="absolute -left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-gold" />

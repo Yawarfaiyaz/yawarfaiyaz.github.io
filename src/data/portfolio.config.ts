@@ -39,6 +39,7 @@ export interface CaseStudy {
   summary: string;
   highlights: string[];
   metrics?: { label: string; value: string }[];
+  liveUrl?: string;
   repoUrl?: string;
   /** Optional cover image in /public/images/. Falls back to a gradient card. */
   image?: string;
@@ -51,23 +52,12 @@ export interface TimelineItem {
   detail?: string;
 }
 
-export interface MovieScene {
-  id: string;
-  label: string;
-  src: string;
-  startTime: number;
-  endTime: number;
-  sections: string[];
-}
-
 export interface PortfolioConfig {
   name: string;
   tagline: string;
   bio: string;
   email: string;
   emailAccessKey: string;
-  cursorColorMode: 'live-video' | 'theme-accent';
-  movieScenes: MovieScene[];
   photo: Photo;
   links: {
     github: string;
@@ -85,17 +75,11 @@ export interface PortfolioConfig {
 
 export const portfolio: PortfolioConfig = {
   name: 'Yawar Faiyaz',
-  tagline: 'DevOps & Cloud Engineer, automating AWS infrastructure safely',
+  tagline: 'Final-Year B.Tech IT · DevOps & Cloud Engineer',
   bio: 'Aspiring DevOps and Cloud Engineer (B.Tech IT, Class of 2027) building automated, fault-tolerant AWS infrastructure with Terraform, Python (Boto3), GitHub Actions, Docker, and Kubernetes.',
-  email: 'asjdbkhbyawar@gmail.com',
+  email: 'yawaralex321@gmail.com',
 
   emailAccessKey: 'YOUR_WEB3FORMS_ACCESS_KEY',
-  cursorColorMode: 'live-video',
-  movieScenes: [
-    { id: 'scene-1', label: 'Opening rooftop launch', src: '/videos/scene-1.mp4', startTime: 0, endTime: 4.5, sections: ['hero', 'about'] },
-    { id: 'scene-2', label: 'Mid-air skyline swing', src: '/videos/scene-2.mp4', startTime: 4.5, endTime: 9, sections: ['skills', 'projects'] },
-    { id: 'scene-3', label: 'Horizon landing', src: '/videos/scene-3.mp4', startTime: 9, endTime: 13, sections: ['learning', 'resume', 'contact'] },
-  ],
   photo: {
     // Default: GitHub avatar. To use a local file instead, set src: '/images/portrait.jpg'
     src: 'https://github.com/Yawarfaiyaz.png',
@@ -141,7 +125,7 @@ export const portfolio: PortfolioConfig = {
       subtitle: 'FinOps pipeline · Terraform · Lambda · GitHub Actions',
       tags: ['Terraform', 'AWS Lambda', 'Python (Boto3)', 'EventBridge', 'CloudWatch', 'SNS', 'AWS Budgets', 'GitHub Actions'],
       summary:
-        'An automated FinOps pipeline that finds and purges orphaned EBS snapshots on a daily schedule, eliminating recurring storage waste without risking live data.',
+        'Automated unused EBS snapshot detection and cleanup with Python (Boto3), Terraform, EventBridge, and 5-layer retention guardrails.',
       highlights: [
         'Modular Terraform (iam, lambda, eventbridge, cloudwatch, sns) backed by an isolated S3 remote-state bootstrap stack.',
         'Five-layer safety engine with dry_run on by default: verifies the source volume is deleted, enforces a 30-day retention window, skips AMI-backed and copied (vol-ffffffff) snapshots, and honours DoNotDelete=true tags.',

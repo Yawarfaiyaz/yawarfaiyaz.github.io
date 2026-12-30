@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger } from './lib/gsap';
 import { ConfigProvider } from './context/ConfigContext';
@@ -6,18 +6,18 @@ import { ToastProvider } from './context/ToastContext';
 import { UiProvider } from './context/UiContext';
 import Preloader from './components/Preloader';
 import Cursor from './components/Cursor';
-import DrapeBackground from '@/components/kokonutui/drape-background';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Learning from './components/Learning';
-import Resume from './components/Resume';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import DevCustomizer from './components/DevCustomizer';
-import ChatWidget from './components/ChatWidget';
+
+const About = lazy(() => import('./components/About'));
+const Skills = lazy(() => import('./components/Skills'));
+const Projects = lazy(() => import('./components/Projects'));
+const Learning = lazy(() => import('./components/Learning'));
+const Resume = lazy(() => import('./components/Resume'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+const ChatWidget = lazy(() => import('./components/ChatWidget'));
+const DevCustomizer = lazy(() => import('./components/DevCustomizer'));
 
 function Site() {
   const [ready, setReady] = useState(false);
@@ -42,25 +42,29 @@ function Site() {
 
   return (
     <>
+      <div className="ambient-bg fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
+        <div className="ambient-dots absolute inset-0" />
+      </div>
       <div className="grain" aria-hidden="true" />
-     <div className="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
-  <DrapeBackground />
-</div>
       <Cursor />
       {!ready && <Preloader onDone={handleReady} />}
       <Nav />
       <main>
         <Hero ready={ready} />
-        <About />
-        <Skills />
-        <Projects />
-        <Learning />
-        <Resume />
-        <Contact />
+        <Suspense fallback={null}>
+          <About />
+          <Skills />
+          <Projects />
+          <Learning />
+          <Resume />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
-      <ChatWidget />
-      {import.meta.env.DEV && <DevCustomizer />}
+      <Suspense fallback={null}>
+        <Footer />
+        <ChatWidget />
+        {import.meta.env.DEV && <DevCustomizer />}
+      </Suspense>
     </>
   );
 }
